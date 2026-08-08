@@ -1,0 +1,67 @@
+{% doc %}
+  Shared Purelane product card for shop grids.
+  @param {product} product - Shopify product
+  @param {string} [badge] - Optional badge label
+  @param {string} [rating_text] - Optional rating line
+  @param {string} [reveal_class] - Extra reveal classes
+  @param {string} [button_label] - ATC button label
+{% enddoc %}
+{% liquid
+  assign card_product = product
+  assign available = card_product.available
+  assign compare = card_product.compare_at_price
+  assign price = card_product.price
+  assign save_pct = 0
+  if compare > price and compare > 0
+    assign save_pct = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+  assign btn_label = button_label | default: 'Add to cart'
+  assign img_alt = card_product.title
+  if card_product.featured_media.alt != blank
+    assign img_alt = card_product.featured_media.alt
+  endif
+%}
+
+<article class="glass card pl-product-card rv {{ reveal_class }}{% unless available %} is-sold-out{% endunless %}">
+  <div class="shot">
+    {% if badge != blank %}
+      <span class="pill">{{ badge }}</span>
+    {% endif %}
+    {% if card_product.featured_media %}
+      {{
+        card_product.featured_media
+        | image_url: width: 400
+        | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '(min-width: 860px) 25vw, 45vw', alt: img_alt
+      }}
+    {% else %}
+      <span class="shot-placeholder" role="img" aria-label="{{ card_product.title | escape }} — image coming soon"></span>
+    {% endif %}
+  </div>
+
+  <h4>
+    <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+  </h4>
+
+  {% if rating_text != blank %}
+    <div class="rate">{{ rating_text }}</div>
+  {% endif %}
+
+  <div class="pr">
+    <strong>{{ price | money }}</strong>
+    {% if compare > price %}
+      <s>{{ compare | money }}</s>
+      {% if save_pct > 0 %}
+        <em>{{ save_pct }}% off</em>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  {% if available %}
+    {% form 'product', card_product, class: 'pl-atc-form' %}
+      <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="btn btn-ghost btn-sm" name="add">{{ btn_label }}</button>
+    {% endform %}
+  {% else %}
+    <button type="button" class="btn btn-ghost btn-sm" disabled>Sold out</button>
+  {% endif %}
+</article>

@@ -1,0 +1,208 @@
+<section
+  class="sec revband full-width"
+  id="reviews"
+  data-scene="{{ section.settings.scene }}"
+>
+  <div class="wrap">
+    <div class="revhead rv">
+      {% if section.settings.kicker != blank %}
+        <span class="kicker">{{ section.settings.kicker }}</span>
+      {% endif %}
+      {% if section.settings.rating_line != blank %}
+        <span class="agg">
+          <span class="st" aria-hidden="true">★★★★★</span>
+          {{ section.settings.rating_line }}
+        </span>
+      {% endif %}
+      {% if section.settings.homes_line != blank %}
+        <span class="agg">{{ section.settings.homes_line }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if section.blocks.size > 0 %}
+    <div class="revrail rv" aria-label="{{ section.settings.rail_label | escape }}">
+      <div class="revtrack">
+        {% for block in section.blocks %}
+          <article class="glass-2 rcard" {{ block.shopify_attributes }}>
+            <div class="st" aria-label="{{ block.settings.stars }} out of 5 stars">
+              {% assign stars = block.settings.stars | default: 5 %}
+              {% for i in (1..stars) %}★{% endfor %}
+            </div>
+            {% if block.settings.title != blank %}
+              <h5>{{ block.settings.title }}</h5>
+            {% endif %}
+            {% if block.settings.body != blank %}
+              <p>{{ block.settings.body }}</p>
+            {% endif %}
+            <div class="who">
+              {% render 'purelane-icon-check' %}
+              <b>{{ block.settings.author }}</b>
+              {% if block.settings.context != blank %}
+                <span>· {{ block.settings.context }}</span>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+        {% comment %} Duplicate for seamless marquee; hidden from AT when reduced motion via CSS pause {% endcomment %}
+        {% for block in section.blocks %}
+          <article class="glass-2 rcard" aria-hidden="true">
+            <div class="st">
+              {% assign stars = block.settings.stars | default: 5 %}
+              {% for i in (1..stars) %}★{% endfor %}
+            </div>
+            {% if block.settings.title != blank %}
+              <h5>{{ block.settings.title }}</h5>
+            {% endif %}
+            {% if block.settings.body != blank %}
+              <p>{{ block.settings.body }}</p>
+            {% endif %}
+            <div class="who">
+              {% render 'purelane-icon-check' %}
+              <b>{{ block.settings.author }}</b>
+              {% if block.settings.context != blank %}
+                <span>· {{ block.settings.context }}</span>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Purelane reviews",
+  "tag": "section",
+  "class": "purelane-reviews-section full-width",
+  "settings": [
+    {
+      "type": "range",
+      "id": "scene",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Atmosphere scene",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "rating_line",
+      "label": "Rating summary",
+      "default": "<b>4.8</b> from 8,000+ reviews"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "homes_line",
+      "label": "Homes summary",
+      "default": "Loved by <b>12 lakh+</b> homes"
+    },
+    {
+      "type": "text",
+      "id": "rail_label",
+      "label": "Rail aria label",
+      "default": "Customer reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Works like a charm"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Anita"
+        },
+        {
+          "type": "text",
+          "id": "context",
+          "label": "Product context",
+          "default": "Laundry detergent"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "title": "Works like a charm",
+            "body": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "context": "Laundry detergent"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "body": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "context": "Dishwash gel"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "body": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "context": "Liquid handwash"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "body": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "context": "Floor cleaner"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "body": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "context": "Tap cleaner"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

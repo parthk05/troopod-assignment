@@ -1,0 +1,391 @@
+<section class="sec full-width" id="bundles" data-scene="{{ section.settings.scene }}">
+  <div class="wrap">
+    <div class="glass sec-pad rv" style="margin-bottom:16px">
+      <div class="panel-head" style="margin-bottom:0">
+        {% if section.settings.kicker != blank %}
+          <span class="kicker">{{ section.settings.kicker }}</span>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.lede != blank %}
+          <p class="lede" style="margin:0 auto">{{ section.settings.lede }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="tiers">
+      {% for block in section.blocks %}
+        {% if block.type == 'tier' %}
+          {% liquid
+            assign price_source = block.settings.price_product
+            assign display_price = block.settings.price_text
+            assign display_compare = block.settings.compare_text
+            if price_source != blank
+              assign display_price = price_source.price | money
+              if price_source.compare_at_price > price_source.price
+                assign display_compare = price_source.compare_at_price | money
+              endif
+            endif
+            assign delay = forloop.index0
+            assign reveal = 'rv'
+            if delay == 1
+              assign reveal = 'rv rv-d2'
+            elsif delay == 2
+              assign reveal = 'rv rv-d3'
+            endif
+          %}
+          <article
+            class="glass tier {{ reveal }}{% if block.settings.featured %} best{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.tag != blank %}
+              <span class="tag">{{ block.settings.tag }}</span>
+            {% endif %}
+
+            <div class="tierpix{% if block.settings.image_count == '5' %} five{% endif %}" aria-hidden="true">
+              {% if block.settings.img_1_product.featured_media %}
+                {{
+                  block.settings.img_1_product.featured_media
+                  | image_url: width: 160
+                  | image_tag: loading: 'lazy', class: 'pimg', alt: ''
+                }}
+              {% elsif block.settings.img_1_style != blank %}
+                {% render 'purelane-bottle', style: block.settings.img_1_style %}
+              {% endif %}
+              {% if block.settings.img_2_product.featured_media %}
+                {{
+                  block.settings.img_2_product.featured_media
+                  | image_url: width: 160
+                  | image_tag: loading: 'lazy', class: 'pimg', alt: ''
+                }}
+              {% elsif block.settings.img_2_style != blank %}
+                {% render 'purelane-bottle', style: block.settings.img_2_style %}
+              {% endif %}
+              {% if block.settings.img_3_product.featured_media %}
+                {{
+                  block.settings.img_3_product.featured_media
+                  | image_url: width: 160
+                  | image_tag: loading: 'lazy', class: 'pimg', alt: ''
+                }}
+              {% elsif block.settings.img_3_style != blank %}
+                {% render 'purelane-bottle', style: block.settings.img_3_style %}
+              {% endif %}
+              {% if block.settings.img_4_style != blank %}
+                {% render 'purelane-bottle', style: block.settings.img_4_style %}
+              {% endif %}
+              {% if block.settings.img_5_style != blank %}
+                {% render 'purelane-bottle', style: block.settings.img_5_style %}
+              {% endif %}
+            </div>
+
+            <div class="qty">
+              {{ block.settings.qty }}
+              <small>{{ block.settings.qty_label }}</small>
+            </div>
+            <div class="price">
+              {{ display_price }}
+              {% if display_compare != blank %}<s>{{ display_compare }}</s>{% endif %}
+            </div>
+            {% if block.settings.per_product != blank %}
+              <p class="body-s" style="font-size:12px">{{ block.settings.per_product }}</p>
+            {% endif %}
+            {% if block.settings.features != blank %}
+              <ul>
+                {% assign lines = block.settings.features | newline_to_br | split: '<br />' %}
+                {% if lines.size == 1 %}
+                  {% assign lines = block.settings.features | newline_to_br | split: '<br>' %}
+                {% endif %}
+                {% for line in lines %}
+                  {% assign clean = line | strip_html | strip %}
+                  {% if clean != blank %}
+                    <li>
+                      {% render 'purelane-icon-check' %}
+                      {{ clean }}
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+            <a
+              class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}"
+              href="{{ block.settings.cta_link | default: section.settings.default_cta_link }}"
+            >
+              {{ block.settings.cta_label | default: 'Build this box' }}
+              {% if block.settings.featured %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+              {% endif %}
+            </a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane bundles",
+  "tag": "section",
+  "class": "purelane-bundles-section full-width",
+  "settings": [
+    {
+      "type": "range",
+      "id": "scene",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Atmosphere scene",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Supporting text",
+      "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+    },
+    {
+      "type": "text",
+      "id": "default_cta_link",
+      "label": "Default CTA link",
+      "default": "#shop"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Most popular styling",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Starter"
+        },
+        {
+          "type": "text",
+          "id": "qty",
+          "label": "Quantity number",
+          "default": "2"
+        },
+        {
+          "type": "text",
+          "id": "qty_label",
+          "label": "Quantity label",
+          "default": "Products"
+        },
+        {
+          "type": "product",
+          "id": "price_product",
+          "label": "Price from product"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price fallback",
+          "default": "₹349"
+        },
+        {
+          "type": "text",
+          "id": "compare_text",
+          "label": "Compare-at fallback",
+          "default": "₹598"
+        },
+        {
+          "type": "text",
+          "id": "per_product",
+          "label": "Per-product line",
+          "default": "Flat ₹174 per product"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features (one per line)",
+          "default": "Pick any two products\nFree shipping across India"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Build this box"
+        },
+        {
+          "type": "text",
+          "id": "cta_link",
+          "label": "CTA link",
+          "default": "#shop"
+        },
+        {
+          "type": "select",
+          "id": "image_count",
+          "label": "Image row density",
+          "options": [
+            { "value": "2", "label": "2–3 images" },
+            { "value": "5", "label": "5 images" }
+          ],
+          "default": "2"
+        },
+        {
+          "type": "product",
+          "id": "img_1_product",
+          "label": "Image product 1"
+        },
+        {
+          "type": "select",
+          "id": "img_1_style",
+          "label": "Fallback image 1",
+          "options": [
+            { "value": "combo2", "label": "Combo 2" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "laundry", "label": "Laundry" }
+          ],
+          "default": "combo2"
+        },
+        {
+          "type": "product",
+          "id": "img_2_product",
+          "label": "Image product 2"
+        },
+        {
+          "type": "select",
+          "id": "img_2_style",
+          "label": "Fallback image 2",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "laundry", "label": "Laundry" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "product",
+          "id": "img_3_product",
+          "label": "Image product 3"
+        },
+        {
+          "type": "select",
+          "id": "img_3_style",
+          "label": "Fallback image 3",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "laundry", "label": "Laundry" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "img_4_style",
+          "label": "Fallback image 4",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "laundry", "label": "Laundry" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "img_5_style",
+          "label": "Fallback image 5",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "laundry", "label": "Laundry" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" }
+          ],
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane bundles",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "tag": "Starter",
+            "qty": "2",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "per_product": "Flat ₹174 per product",
+            "features": "Pick any two products\nFree shipping across India",
+            "img_1_style": "combo2",
+            "image_count": "2"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "featured": true,
+            "tag": "Most popular",
+            "qty": "3",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "per_product": "Flat ₹166 per product",
+            "features": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India",
+            "img_1_style": "kitchen",
+            "img_2_style": "tap",
+            "img_3_style": "dish",
+            "image_count": "2"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "tag": "Whole home",
+            "qty": "5",
+            "price_text": "₹799",
+            "compare_text": "₹1495",
+            "per_product": "Flat ₹160 per product",
+            "features": "Pick any five products\nEvery room in one order\nFree shipping across India",
+            "img_1_style": "kitchen",
+            "img_2_style": "tap",
+            "img_3_style": "floor",
+            "img_4_style": "toilet",
+            "img_5_style": "laundry",
+            "image_count": "5"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
