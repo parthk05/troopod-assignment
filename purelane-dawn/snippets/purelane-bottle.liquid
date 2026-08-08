@@ -1,0 +1,46 @@
+{% doc %}
+  Decorative bottle placeholder when a product image is missing.
+  @param {string} style - One of: kitchen, tap, metal, wm, laundry, dish, floor, toilet, handwash, eraser, combo2
+  @param {string} [label] - Accessible label
+  @param {string} [class] - Extra classes
+{% enddoc %}
+{% liquid
+  assign map = style | default: 'kitchen'
+  case map
+    when 'kitchen'
+      assign cls = 'p-kitchen'
+    when 'tap'
+      assign cls = 'p-tap'
+    when 'metal'
+      assign cls = 'p-metal'
+    when 'wm'
+      assign cls = 'p-wm'
+    when 'laundry'
+      assign cls = 'p-laundry'
+    when 'dish'
+      assign cls = 'p-dish'
+    when 'floor'
+      assign cls = 'p-floor'
+    when 'toilet'
+      assign cls = 'p-toilet'
+    when 'handwash'
+      assign cls = 'p-handwash'
+    when 'eraser'
+      assign cls = 'p-eraser'
+    when 'combo2'
+      assign cls = 'p-combo2'
+    when 'kbtl'
+      assign cls = 'p-kbtl'
+    when 'tbtl'
+      assign cls = 'p-tbtl'
+    when 'mbtl'
+      assign cls = 'p-mbtl'
+    else
+      assign cls = 'p-kitchen'
+  endcase
+%}
+<span
+  class="pimg {{ cls }} {{ class }}"
+  role="img"
+  aria-label="{{ label | default: 'Purelane product' | escape }}"
+></span>

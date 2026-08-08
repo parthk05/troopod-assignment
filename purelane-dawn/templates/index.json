@@ -1,0 +1,400 @@
+
+{
+  "sections": {
+    "purelane_atmosphere": {
+      "type": "purelane-atmosphere",
+      "blocks": {
+        "tick_1": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Free shipping",
+            "emphasis": "on every bundle across India"
+          }
+        },
+        "tick_2": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "100% plant-based",
+            "emphasis": "and non-toxic"
+          }
+        },
+        "tick_3": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Loved by",
+            "emphasis": "30,000+ happy homes"
+          }
+        },
+        "tick_4": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Buy 3",
+            "emphasis": "at flat ₹499"
+          }
+        }
+      },
+      "block_order": ["tick_1", "tick_2", "tick_3", "tick_4"],
+      "settings": {
+        "show_ticker": true
+      }
+    },
+    "purelane_hero": {
+      "type": "purelane-hero",
+      "blocks": {
+        "badge_1": {
+          "type": "side_badge",
+          "settings": { "label": "Plant\npowered" }
+        },
+        "badge_2": {
+          "type": "side_badge",
+          "settings": { "label": "Safe for\nkids & pets" }
+        },
+        "badge_3": {
+          "type": "side_badge",
+          "settings": { "label": "Zero harsh\nchemicals" }
+        },
+        "strip_1": {
+          "type": "strip_badge",
+          "settings": { "label": "Plant powered" }
+        },
+        "strip_2": {
+          "type": "strip_badge",
+          "settings": { "label": "Kids & pet safe" }
+        },
+        "strip_3": {
+          "type": "strip_badge",
+          "settings": { "label": "Zero harsh chem" }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "kbtl",
+            "fallback_style_2": "",
+            "fallback_style_3": "",
+            "tag_label": "Single bottle",
+            "price_text": "₹200",
+            "compare_text": "₹299",
+            "save_text": "33% off"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "tbtl",
+            "fallback_style_2": "kbtl",
+            "fallback_style_3": "",
+            "tag_label": "Any 2 products",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "save_text": "Save ₹249"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "tbtl",
+            "fallback_style_2": "mbtl",
+            "fallback_style_3": "kbtl",
+            "tag_label": "Any 3 products",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_text": "Save ₹398"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "strip_1",
+        "strip_2",
+        "strip_3",
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "scene": 1,
+        "heading_line_1": "Clean",
+        "heading_line_2": "That",
+        "heading_accent": "Lasts",
+        "lede": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "primary_label": "Shop now",
+        "primary_link": "#shop",
+        "secondary_label": "How it works",
+        "secondary_link": "#bundles",
+        "show_side_badges": true,
+        "badges_aria": "Product promises"
+      }
+    },
+    "purelane_reviews": {
+      "type": "purelane-reviews",
+      "blocks": {
+        "rev_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Works like a charm",
+            "body": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "context": "Laundry detergent"
+          }
+        },
+        "rev_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Best dishwash ever",
+            "body": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "context": "Dishwash gel"
+          }
+        },
+        "rev_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Great product, great packaging",
+            "body": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "context": "Liquid handwash"
+          }
+        },
+        "rev_4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Dog friendly",
+            "body": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "context": "Floor cleaner"
+          }
+        },
+        "rev_5": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Sparkling taps again",
+            "body": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "context": "Tap cleaner"
+          }
+        }
+      },
+      "block_order": ["rev_1", "rev_2", "rev_3", "rev_4", "rev_5"],
+      "settings": {
+        "scene": 1,
+        "kicker": "That's what they said",
+        "rating_line": "<b>4.8</b> from 8,000+ reviews",
+        "homes_line": "Loved by <b>12 lakh+</b> homes",
+        "rail_label": "Customer reviews"
+      }
+    },
+    "purelane_shop": {
+      "type": "purelane-shop",
+      "settings": {
+        "scene": 3,
+        "kicker": "Bestsellers",
+        "heading": "Loved by 30,000 homes",
+        "products_to_show": 8,
+        "default_badge": "Best seller",
+        "default_rating": "★ 4.8 · reviews",
+        "atc_label": "Add to cart"
+      }
+    },
+    "purelane_combos": {
+      "type": "purelane-combos",
+      "blocks": {
+        "combo_1": {
+          "type": "combo",
+          "settings": {
+            "featured": false,
+            "title": "Kitchen essentials",
+            "count_label": "3 products",
+            "includes": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.",
+            "save_label": "You save ₹398",
+            "flag": "Most popular",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_pill": "Save ₹398",
+            "fine_print": "Inclusive of all taxes · COD available",
+            "item_1_style": "kitchen",
+            "item_1_benefit": "Cuts grease instantly",
+            "item_2_style": "dish",
+            "item_2_benefit": "Squeaky clean dishes",
+            "item_2_tile": false,
+            "item_3_style": "tap",
+            "item_3_benefit": "Melts hard water stains"
+          }
+        },
+        "combo_2": {
+          "type": "combo",
+          "settings": {
+            "title": "Laundry care bundle",
+            "count_label": "3 products",
+            "includes": "Includes: Laundry Detergent, Fabric Conditioner & Machine Cleaner Powder. Softer, fresher wash, all in one box.",
+            "save_label": "You save ₹448",
+            "flag": "",
+            "price_text": "₹499",
+            "compare_text": "₹947",
+            "save_pill": "Save ₹448",
+            "fine_print": "Inclusive of all taxes · COD available",
+            "item_1_style": "laundry",
+            "item_1_benefit": "Removes tough stains & odour",
+            "item_2_tile": true,
+            "item_2_benefit": "Softens & freshens every wash",
+            "item_3_style": "wm",
+            "item_3_benefit": "Deep-cleans your machine"
+          }
+        },
+        "combo_3": {
+          "type": "combo",
+          "settings": {
+            "featured": true,
+            "title": "Complete home bundle",
+            "count_label": "5 products",
+            "includes": "Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner & Handwash. Our biggest saving box.",
+            "save_label": "Biggest saving",
+            "flag": "Best value",
+            "price_text": "₹799",
+            "compare_text": "₹1,495",
+            "save_pill": "Save ₹696",
+            "fine_print": "Inclusive of all taxes · COD available",
+            "item_1_style": "kitchen",
+            "item_1_benefit": "Cuts grease instantly",
+            "item_2_style": "floor",
+            "item_2_benefit": "Kills 99.9% germs",
+            "item_3_style": "handwash",
+            "item_3_benefit": "Gentle hydration for hands"
+          }
+        },
+        "combo_4": {
+          "type": "combo",
+          "settings": {
+            "title": "Bathroom deep clean",
+            "count_label": "3 products",
+            "includes": "Includes: Toilet Cleaner, Tap Cleaner & Magic Eraser. A complete bathroom refresh in one box.",
+            "save_label": "You save ₹398",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_pill": "Save ₹398",
+            "fine_print": "Inclusive of all taxes · COD available",
+            "item_1_style": "toilet",
+            "item_1_benefit": "Kills 99.9% germs",
+            "item_2_style": "tap",
+            "item_2_benefit": "Melts hard water stains",
+            "item_3_style": "eraser",
+            "item_3_benefit": "Scrubs away soap scum"
+          }
+        },
+        "combo_5": {
+          "type": "combo",
+          "settings": {
+            "title": "Hard water solution kit",
+            "count_label": "2 products",
+            "includes": "Includes: Tap Cleaner & Toilet Cleaner. A quick, focused fix for hard water stains across the home.",
+            "save_label": "You save ₹249",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "save_pill": "Save ₹249",
+            "fine_print": "Inclusive of all taxes · COD available",
+            "item_1_style": "tap",
+            "item_1_benefit": "Melts hard water stains",
+            "item_2_style": "toilet",
+            "item_2_benefit": "Fights limescale in the bowl",
+            "item_3_style": ""
+          }
+        }
+      },
+      "block_order": ["combo_1", "combo_2", "combo_3", "combo_4", "combo_5"],
+      "settings": {
+        "scene": 3,
+        "kicker": "Pre-built to save you money",
+        "heading": "Best selling combos",
+        "lede": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own.",
+        "swipe_cue": "Swipe for more combos",
+        "rail_note": "Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay.",
+        "default_cta_label": "Shop bundle",
+        "default_cta_link": "#bundles"
+      }
+    },
+    "purelane_bundles": {
+      "type": "purelane-bundles",
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "featured": false,
+            "tag": "Starter",
+            "qty": "2",
+            "qty_label": "Products",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "per_product": "Flat ₹174 per product",
+            "features": "Pick any two products\nFree shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "/#shop",
+            "image_count": "2",
+            "img_1_style": "combo2"
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "featured": true,
+            "tag": "Most popular",
+            "qty": "3",
+            "qty_label": "Products",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "per_product": "Flat ₹166 per product",
+            "features": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "/#shop",
+            "image_count": "2",
+            "img_1_style": "kitchen",
+            "img_2_style": "tap",
+            "img_3_style": "dish"
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "featured": false,
+            "tag": "Whole home",
+            "qty": "5",
+            "qty_label": "Products",
+            "price_text": "₹799",
+            "compare_text": "₹1495",
+            "per_product": "Flat ₹160 per product",
+            "features": "Pick any five products\nEvery room in one order\nFree shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "/#shop",
+            "image_count": "5",
+            "img_1_style": "kitchen",
+            "img_2_style": "tap",
+            "img_3_style": "floor",
+            "img_4_style": "toilet",
+            "img_5_style": "laundry"
+          }
+        }
+      },
+      "block_order": ["tier_1", "tier_2", "tier_3"],
+      "settings": {
+        "scene": 3,
+        "kicker": "Build your bundle",
+        "heading": "One box. Every room.",
+        "lede": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way.",
+        "default_cta_link": "/#shop"
+      }
+    }
+  },
+  "order": [
+    "purelane_atmosphere",
+    "purelane_hero",
+    "purelane_reviews",
+    "purelane_combos",
+    "purelane_bundles",
+    "purelane_shop"
+  ]
+}

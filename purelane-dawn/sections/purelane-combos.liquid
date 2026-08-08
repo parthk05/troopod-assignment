@@ -1,0 +1,496 @@
+<section class="sec full-width" id="combos" data-scene="{{ section.settings.scene }}">
+  <div class="wrap">
+    <div class="panel-head rv">
+      {% if section.settings.kicker != blank %}
+        <span class="kicker">{{ section.settings.kicker }}</span>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      {% endif %}
+      <div class="rule">
+        <i></i>
+        {% render 'purelane-icon-leaf' %}
+        <i></i>
+      </div>
+      {% if section.settings.lede != blank %}
+        <p class="lede" style="margin:14px auto 0">{{ section.settings.lede }}</p>
+      {% endif %}
+    </div>
+
+    <div class="comborail rv">
+      {% for block in section.blocks %}
+        {% if block.type == 'combo' %}
+          {% liquid
+            assign price_source = block.settings.bundle_product
+            assign display_price = block.settings.price_text
+            assign display_compare = block.settings.compare_text
+            if price_source != blank
+              assign display_price = price_source.price | money
+              if price_source.compare_at_price > price_source.price
+                assign display_compare = price_source.compare_at_price | money
+              endif
+            endif
+          %}
+          <article
+            class="glass combo{% if block.settings.featured %} hero-combo{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="tray">
+              {% if block.settings.save_label != blank %}
+                <span class="save">{{ block.settings.save_label }}</span>
+              {% endif %}
+              {% if block.settings.flag != blank %}
+                <span class="flag">{{ block.settings.flag }}</span>
+              {% endif %}
+              <div class="stack">
+                {% if block.settings.item_1_product != blank or block.settings.item_1_style != blank %}
+                  <span class="it">
+                    {% if block.settings.item_1_product.featured_media %}
+                      {{
+                        block.settings.item_1_product.featured_media
+                        | image_url: width: 200
+                        | image_tag: loading: 'lazy', class: 'pimg', alt: block.settings.item_1_product.title
+                      }}
+                    {% else %}
+                      {% render 'purelane-bottle',
+                        style: block.settings.item_1_style,
+                        label: block.settings.item_1_benefit
+                      %}
+                    {% endif %}
+                    <span>{{ block.settings.item_1_benefit }}</span>
+                  </span>
+                {% endif %}
+
+                {% if block.settings.item_2_product != blank or block.settings.item_2_style != blank or block.settings.item_2_tile %}
+                  <span class="plus" aria-hidden="true">+</span>
+                  <span class="it">
+                    {% if block.settings.item_2_tile %}
+                      <span class="tile">{% render 'purelane-icon-leaf' %}</span>
+                    {% elsif block.settings.item_2_product.featured_media %}
+                      {{
+                        block.settings.item_2_product.featured_media
+                        | image_url: width: 200
+                        | image_tag: loading: 'lazy', class: 'pimg', alt: block.settings.item_2_product.title
+                      }}
+                    {% else %}
+                      {% render 'purelane-bottle',
+                        style: block.settings.item_2_style,
+                        label: block.settings.item_2_benefit
+                      %}
+                    {% endif %}
+                    <span>{{ block.settings.item_2_benefit }}</span>
+                  </span>
+                {% endif %}
+
+                {% if block.settings.item_3_product != blank or block.settings.item_3_style != blank %}
+                  <span class="plus" aria-hidden="true">+</span>
+                  <span class="it">
+                    {% if block.settings.item_3_product.featured_media %}
+                      {{
+                        block.settings.item_3_product.featured_media
+                        | image_url: width: 200
+                        | image_tag: loading: 'lazy', class: 'pimg', alt: block.settings.item_3_product.title
+                      }}
+                    {% else %}
+                      {% render 'purelane-bottle',
+                        style: block.settings.item_3_style,
+                        label: block.settings.item_3_benefit
+                      %}
+                    {% endif %}
+                    <span>{{ block.settings.item_3_benefit }}</span>
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="body">
+              <h3>{{ block.settings.title }}</h3>
+              {% if block.settings.count_label != blank %}
+                <div class="cnt">{{ block.settings.count_label }}</div>
+              {% endif %}
+              {% if block.settings.includes != blank %}
+                <p class="inc">{{ block.settings.includes }}</p>
+              {% endif %}
+              <div class="prow">
+                <strong>{{ display_price }}</strong>
+                {% if display_compare != blank %}<s>{{ display_compare }}</s>{% endif %}
+                {% if block.settings.save_pill != blank %}<em>{{ block.settings.save_pill }}</em>{% endif %}
+              </div>
+              {% if block.settings.fine_print != blank %}
+                <div class="fine">{{ block.settings.fine_print }}</div>
+              {% endif %}
+              <a
+                class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}"
+                href="{{ block.settings.cta_link | default: section.settings.default_cta_link }}"
+              >
+                {{ block.settings.cta_label | default: section.settings.default_cta_label }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.swipe_cue != blank %}
+      <div class="swipecue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+        {{ section.settings.swipe_cue }}
+      </div>
+    {% endif %}
+    {% if section.settings.rail_note != blank %}
+      <p class="railnote">{{ section.settings.rail_note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane combos",
+  "tag": "section",
+  "class": "purelane-combos-section full-width",
+  "settings": [
+    {
+      "type": "range",
+      "id": "scene",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Atmosphere scene",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Pre-built to save you money"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best selling combos"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Supporting text",
+      "default": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own."
+    },
+    {
+      "type": "text",
+      "id": "swipe_cue",
+      "label": "Swipe cue",
+      "default": "Swipe for more combos"
+    },
+    {
+      "type": "textarea",
+      "id": "rail_note",
+      "label": "Footer note",
+      "default": "Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay."
+    },
+    {
+      "type": "text",
+      "id": "default_cta_label",
+      "label": "Default CTA label",
+      "default": "Shop bundle"
+    },
+    {
+      "type": "text",
+      "id": "default_cta_link",
+      "label": "Default CTA link",
+      "default": "#bundles",
+      "info": "Example: #bundles or /collections/all"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combo",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured (best value style)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Kitchen essentials"
+        },
+        {
+          "type": "text",
+          "id": "count_label",
+          "label": "Count label",
+          "default": "3 products"
+        },
+        {
+          "type": "textarea",
+          "id": "includes",
+          "label": "Includes copy",
+          "default": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately."
+        },
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Tray save label",
+          "default": "You save ₹398"
+        },
+        {
+          "type": "text",
+          "id": "flag",
+          "label": "Corner flag",
+          "default": "Most popular"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product",
+          "label": "Bundle product (for live price)"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price fallback",
+          "default": "₹499"
+        },
+        {
+          "type": "text",
+          "id": "compare_text",
+          "label": "Compare-at fallback",
+          "default": "₹897"
+        },
+        {
+          "type": "text",
+          "id": "save_pill",
+          "label": "Save pill",
+          "default": "Save ₹398"
+        },
+        {
+          "type": "text",
+          "id": "fine_print",
+          "label": "Fine print",
+          "default": "Inclusive of all taxes · COD available"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label"
+        },
+        {
+          "type": "text",
+          "id": "cta_link",
+          "label": "CTA link",
+          "info": "Leave blank to use section default"
+        },
+        {
+          "type": "header",
+          "content": "Stack item 1"
+        },
+        {
+          "type": "product",
+          "id": "item_1_product",
+          "label": "Product 1"
+        },
+        {
+          "type": "select",
+          "id": "item_1_style",
+          "label": "Fallback style 1",
+          "options": [
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "laundry", "label": "Laundry" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "handwash", "label": "Handwash" },
+            { "value": "wm", "label": "Washer" },
+            { "value": "eraser", "label": "Eraser" },
+            { "value": "metal", "label": "Metal" }
+          ],
+          "default": "kitchen"
+        },
+        {
+          "type": "text",
+          "id": "item_1_benefit",
+          "label": "Benefit 1",
+          "default": "Cuts grease instantly"
+        },
+        {
+          "type": "header",
+          "content": "Stack item 2"
+        },
+        {
+          "type": "product",
+          "id": "item_2_product",
+          "label": "Product 2"
+        },
+        {
+          "type": "checkbox",
+          "id": "item_2_tile",
+          "label": "Use leaf tile instead of bottle",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "item_2_style",
+          "label": "Fallback style 2",
+          "options": [
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "laundry", "label": "Laundry" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "handwash", "label": "Handwash" },
+            { "value": "wm", "label": "Washer" },
+            { "value": "eraser", "label": "Eraser" },
+            { "value": "metal", "label": "Metal" }
+          ],
+          "default": "dish"
+        },
+        {
+          "type": "text",
+          "id": "item_2_benefit",
+          "label": "Benefit 2",
+          "default": "Squeaky clean dishes"
+        },
+        {
+          "type": "header",
+          "content": "Stack item 3"
+        },
+        {
+          "type": "product",
+          "id": "item_3_product",
+          "label": "Product 3"
+        },
+        {
+          "type": "select",
+          "id": "item_3_style",
+          "label": "Fallback style 3",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "dish", "label": "Dish" },
+            { "value": "laundry", "label": "Laundry" },
+            { "value": "floor", "label": "Floor" },
+            { "value": "toilet", "label": "Toilet" },
+            { "value": "handwash", "label": "Handwash" },
+            { "value": "wm", "label": "Washer" },
+            { "value": "eraser", "label": "Eraser" },
+            { "value": "metal", "label": "Metal" }
+          ],
+          "default": "tap"
+        },
+        {
+          "type": "text",
+          "id": "item_3_benefit",
+          "label": "Benefit 3",
+          "default": "Melts hard water stains"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane combos",
+      "blocks": [
+        {
+          "type": "combo",
+          "settings": {
+            "title": "Kitchen essentials",
+            "flag": "Most popular",
+            "save_label": "You save ₹398",
+            "item_1_style": "kitchen",
+            "item_1_benefit": "Cuts grease instantly",
+            "item_2_style": "dish",
+            "item_2_benefit": "Squeaky clean dishes",
+            "item_3_style": "tap",
+            "item_3_benefit": "Melts hard water stains",
+            "includes": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_pill": "Save ₹398"
+          }
+        },
+        {
+          "type": "combo",
+          "settings": {
+            "title": "Laundry care bundle",
+            "flag": "",
+            "save_label": "You save ₹448",
+            "item_1_style": "laundry",
+            "item_1_benefit": "Removes tough stains & odour",
+            "item_2_tile": true,
+            "item_2_benefit": "Softens & freshens every wash",
+            "item_3_style": "wm",
+            "item_3_benefit": "Deep-cleans your machine",
+            "includes": "Includes: Laundry Detergent, Fabric Conditioner & Machine Cleaner Powder. Softer, fresher wash, all in one box.",
+            "price_text": "₹499",
+            "compare_text": "₹947",
+            "save_pill": "Save ₹448"
+          }
+        },
+        {
+          "type": "combo",
+          "settings": {
+            "featured": true,
+            "title": "Complete home bundle",
+            "flag": "Best value",
+            "save_label": "Biggest saving",
+            "count_label": "5 products",
+            "item_1_style": "kitchen",
+            "item_1_benefit": "Cuts grease instantly",
+            "item_2_style": "floor",
+            "item_2_benefit": "Kills 99.9% germs",
+            "item_3_style": "handwash",
+            "item_3_benefit": "Gentle hydration for hands",
+            "includes": "Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner & Handwash. Our biggest saving box.",
+            "price_text": "₹799",
+            "compare_text": "₹1,495",
+            "save_pill": "Save ₹696"
+          }
+        },
+        {
+          "type": "combo",
+          "settings": {
+            "title": "Bathroom deep clean",
+            "flag": "",
+            "save_label": "You save ₹398",
+            "item_1_style": "toilet",
+            "item_1_benefit": "Kills 99.9% germs",
+            "item_2_style": "tap",
+            "item_2_benefit": "Melts hard water stains",
+            "item_3_style": "eraser",
+            "item_3_benefit": "Scrubs away soap scum",
+            "includes": "Includes: Toilet Cleaner, Tap Cleaner & Magic Eraser. A complete bathroom refresh in one box.",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_pill": "Save ₹398"
+          }
+        },
+        {
+          "type": "combo",
+          "settings": {
+            "title": "Hard water solution kit",
+            "flag": "",
+            "count_label": "2 products",
+            "save_label": "You save ₹249",
+            "item_1_style": "tap",
+            "item_1_benefit": "Melts hard water stains",
+            "item_2_style": "toilet",
+            "item_2_benefit": "Fights limescale in the bowl",
+            "item_3_style": "",
+            "includes": "Includes: Tap Cleaner & Toilet Cleaner. A quick, focused fix for hard water stains across the home.",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "save_pill": "Save ₹249"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

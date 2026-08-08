@@ -1,0 +1,416 @@
+<section
+  id="Hero"
+  class="hero full-width"
+  data-scene="{{ section.settings.scene }}"
+  style="--pl-section: {{ section.id }};"
+>
+  <div class="hero-grid">
+    {% if section.settings.show_side_badges %}
+      <div class="badges glass-2" aria-label="{{ section.settings.badges_aria | escape }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'side_badge' %}
+            <div class="badge" {{ block.shopify_attributes }}>
+              <span class="bi">{% render 'purelane-icon-leaf' %}</span>
+              <span>{{ block.settings.label | newline_to_br }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">
+        {{ section.settings.heading_line_1 }}
+        {% if section.settings.heading_line_2 != blank %}<br>{{ section.settings.heading_line_2 }}{% endif %}
+        {% if section.settings.heading_accent != blank %}
+          <br><span class="lime">{{ section.settings.heading_accent }}</span>
+        {% endif %}
+      </h1>
+
+      <div class="rule rv rv-d1">
+        <i></i>
+        {% render 'purelane-icon-leaf' %}
+        <i></i>
+      </div>
+
+      {% if section.settings.lede != blank %}
+        <p class="lede rv rv-d2">{{ section.settings.lede }}</p>
+      {% endif %}
+
+      <div class="hero-cta rv rv-d3">
+        {% if section.settings.primary_label != blank %}
+          <a class="btn btn-primary" href="{{ section.settings.primary_link }}">
+            {{ section.settings.primary_label }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a class="btn btn-ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+
+      <div class="badgestrip rv rv-d4">
+        {% for block in section.blocks %}
+          {% if block.type == 'strip_badge' %}
+            <div class="glass-2" {{ block.shopify_attributes }}>
+              {% render 'purelane-icon-leaf' %}
+              {{ block.settings.label }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-prod" data-pl-hero-prod>
+      <div class="hstage" data-pl-hstage>
+        {% assign slide_index = 0 %}
+        {% for block in section.blocks %}
+          {% if block.type == 'slide' %}
+            {% assign slide_index = slide_index | plus: 1 %}
+            <div
+              class="hslide hs{{ slide_index }}{% if slide_index == 1 %} on{% endif %}"
+              data-n="{{ slide_index }}"
+              {{ block.shopify_attributes }}
+            >
+              {% if block.settings.product_1 != blank %}
+                {% assign p1 = block.settings.product_1 %}
+                <span class="hp pl-hero-media-wrap a d1">
+                  {% if p1.featured_media %}
+                    {{
+                      p1.featured_media
+                      | image_url: width: 800
+                      | image_tag: class: 'pl-hero-media', loading: 'eager', alt: p1.title
+                    }}
+                  {% else %}
+                    {% render 'purelane-bottle', style: block.settings.fallback_style_1, label: p1.title, class: 'hp' %}
+                  {% endif %}
+                </span>
+              {% elsif block.settings.fallback_style_1 != blank %}
+                {% render 'purelane-bottle', style: block.settings.fallback_style_1, label: block.settings.tag_label, class: 'hp a d1' %}
+              {% endif %}
+
+              {% if block.settings.product_2 != blank %}
+                {% assign p2 = block.settings.product_2 %}
+                <span class="hp pl-hero-media-wrap b d2">
+                  {% if p2.featured_media %}
+                    {{
+                      p2.featured_media
+                      | image_url: width: 800
+                      | image_tag: class: 'pl-hero-media', loading: 'lazy', alt: p2.title
+                    }}
+                  {% else %}
+                    {% render 'purelane-bottle', style: block.settings.fallback_style_2, label: p2.title %}
+                  {% endif %}
+                </span>
+              {% elsif block.settings.fallback_style_2 != blank %}
+                {% render 'purelane-bottle', style: block.settings.fallback_style_2, label: block.settings.tag_label, class: 'hp b d2' %}
+              {% endif %}
+
+              {% if block.settings.product_3 != blank %}
+                {% assign p3 = block.settings.product_3 %}
+                <span class="hp pl-hero-media-wrap c d3">
+                  {% if p3.featured_media %}
+                    {{
+                      p3.featured_media
+                      | image_url: width: 800
+                      | image_tag: class: 'pl-hero-media', loading: 'lazy', alt: p3.title
+                    }}
+                  {% else %}
+                    {% render 'purelane-bottle', style: block.settings.fallback_style_3, label: p3.title %}
+                  {% endif %}
+                </span>
+              {% elsif block.settings.fallback_style_3 != blank %}
+                {% render 'purelane-bottle', style: block.settings.fallback_style_3, label: block.settings.tag_label, class: 'hp c d3' %}
+              {% endif %}
+
+              <div class="glass-2 ptag">
+                <span class="lbl">{{ block.settings.tag_label }}</span>
+                <span class="val">
+                  <strong>
+                    {% if block.settings.price_product != blank %}
+                      {{ block.settings.price_product.price | money }}
+                    {% else %}
+                      {{ block.settings.price_text }}
+                    {% endif %}
+                  </strong>
+                  {% if block.settings.compare_text != blank %}
+                    <s>{{ block.settings.compare_text }}</s>
+                  {% elsif block.settings.price_product.compare_at_price > block.settings.price_product.price %}
+                    <s>{{ block.settings.price_product.compare_at_price | money }}</s>
+                  {% endif %}
+                </span>
+                {% if block.settings.save_text != blank %}
+                  <span class="cut">{{ block.settings.save_text }}</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="hdots" data-pl-hdots>
+        {% assign dot_i = 0 %}
+        {% for block in section.blocks %}
+          {% if block.type == 'slide' %}
+            {% assign dot_i = dot_i | plus: 1 %}
+            <button
+              type="button"
+              class="{% if dot_i == 1 %}on{% endif %}"
+              aria-label="Show slide {{ dot_i }}"
+              aria-pressed="{% if dot_i == 1 %}true{% else %}false{% endif %}"
+            ></button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane hero",
+  "tag": "section",
+  "class": "purelane-hero-section full-width",
+  "settings": [
+    {
+      "type": "range",
+      "id": "scene",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Atmosphere scene",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Clean"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "That"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Accent word",
+      "default": "Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Supporting text",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary CTA label",
+      "default": "Shop now"
+    },
+    {
+      "type": "text",
+      "id": "primary_link",
+      "label": "Primary CTA link",
+      "default": "#shop",
+      "info": "Use #shop, a page URL, or /collections/bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary CTA label",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "secondary_link",
+      "label": "Secondary CTA link",
+      "default": "#bundles"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_side_badges",
+      "label": "Show desktop side badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badges_aria",
+      "label": "Side badges aria label",
+      "default": "Product promises"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "side_badge",
+      "name": "Side badge",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Label (use line break)",
+          "default": "Plant\npowered"
+        }
+      ]
+    },
+    {
+      "type": "strip_badge",
+      "name": "Mobile strip badge",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Plant powered"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Hero slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "select",
+          "id": "fallback_style_1",
+          "label": "Fallback bottle 1",
+          "options": [
+            { "value": "kbtl", "label": "Kitchen tall" },
+            { "value": "tbtl", "label": "Tap tall" },
+            { "value": "mbtl", "label": "Metal tall" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" },
+            { "value": "metal", "label": "Metal" }
+          ],
+          "default": "kbtl"
+        },
+        {
+          "type": "select",
+          "id": "fallback_style_2",
+          "label": "Fallback bottle 2",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "kbtl", "label": "Kitchen tall" },
+            { "value": "tbtl", "label": "Tap tall" },
+            { "value": "mbtl", "label": "Metal tall" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "fallback_style_3",
+          "label": "Fallback bottle 3",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "kbtl", "label": "Kitchen tall" },
+            { "value": "tbtl", "label": "Tap tall" },
+            { "value": "mbtl", "label": "Metal tall" },
+            { "value": "kitchen", "label": "Kitchen" },
+            { "value": "tap", "label": "Tap" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "tag_label",
+          "label": "Price tag label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "product",
+          "id": "price_product",
+          "label": "Price from product (optional)"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price text fallback",
+          "default": "₹200"
+        },
+        {
+          "type": "text",
+          "id": "compare_text",
+          "label": "Compare-at text fallback",
+          "default": "₹299"
+        },
+        {
+          "type": "text",
+          "id": "save_text",
+          "label": "Save / cut badge",
+          "default": "33% off"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane hero",
+      "blocks": [
+        { "type": "side_badge", "settings": { "label": "Plant\npowered" } },
+        { "type": "side_badge", "settings": { "label": "Safe for\nkids & pets" } },
+        { "type": "side_badge", "settings": { "label": "Zero harsh\nchemicals" } },
+        { "type": "strip_badge", "settings": { "label": "Plant powered" } },
+        { "type": "strip_badge", "settings": { "label": "Kids & pet safe" } },
+        { "type": "strip_badge", "settings": { "label": "Zero harsh chem" } },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "kbtl",
+            "fallback_style_2": "",
+            "fallback_style_3": "",
+            "tag_label": "Single bottle",
+            "price_text": "₹200",
+            "compare_text": "₹299",
+            "save_text": "33% off"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "tbtl",
+            "fallback_style_2": "kbtl",
+            "fallback_style_3": "",
+            "tag_label": "Any 2 products",
+            "price_text": "₹349",
+            "compare_text": "₹598",
+            "save_text": "Save ₹249"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_style_1": "tbtl",
+            "fallback_style_2": "mbtl",
+            "fallback_style_3": "kbtl",
+            "tag_label": "Any 3 products",
+            "price_text": "₹499",
+            "compare_text": "₹897",
+            "save_text": "Save ₹398"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
